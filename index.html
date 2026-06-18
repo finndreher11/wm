@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deutschland App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #000000 33.33%,
+        #dd0000 33.33%,
+        #dd0000 66.66%,
+        #ffce00 66.66%,
+        #ffce00 100%
+      );
+      overflow: hidden;
+    }
+
+    /* leichte „Wind“-Bewegung der Flagge */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 0% 50%, rgba(255,255,255,0.08), transparent 40%),
+                  radial-gradient(circle at 100% 50%, rgba(0,0,0,0.15), transparent 40%);
+      mix-blend-mode: soft-light;
+      animation: flagWave 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes flagWave {
+      0%   { transform: translateX(0) scaleX(1); }
+      25%  { transform: translateX(-10px) scaleX(1.02); }
+      50%  { transform: translateX(0) scaleX(1.03); }
+      75%  { transform: translateX(10px) scaleX(1.02); }
+      100% { transform: translateX(0) scaleX(1); }
+    }
+
+    .app-shell {
+      position: relative;
+      width: min(900px, 90vw);
+      height: min(550px, 80vh);
+      background: rgba(15, 15, 15, 0.85);
+      border-radius: 28px;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 28px;
+      color: #f5f5f5;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .app-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(40, 167, 69, 0.18);
+      color: #9df3b4;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #28a745;
+      box-shadow: 0 0 8px rgba(40, 167, 69, 0.9);
+    }
+
+    .app-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      gap: 32px;
+    }
+
+    .info-text {
+      text-align: center;
+      font-size: 1rem;
+      color: #e0e0e0;
+    }
+
+    .info-text span {
+      font-weight: 600;
+      color: #ffce00;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-left {
+      background: linear-gradient(135deg, #000000, #333333);
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-center {
+      background: linear-gradient(135deg, #dd0000, #ff4b4b);
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(221, 0, 0, 0.6);
+    }
+
+    .btn-right {
+      background: linear-gradient(135deg, #ffce00, #ffd84a);
+      color: #1a1a1a;
+      box-shadow: 0 12px 24px rgba(255, 206, 0, 0.6);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-left .btn-icon {
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-center .btn-icon {
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-right .btn-icon {
+      border-color: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .app-footer {
+      position: absolute;
+      bottom: 10px;
+      right: 18px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .app-footer span {
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 18px 16px;
+        border-radius: 22px;
+      }
+
+      .button-row {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-title">Deutschland Hub</div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Live Modus
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="info-text">
+        Wähle eine Option, um <span>Deutschland</span> aus verschiedenen Blickwinkeln zu feiern.
+      </div>
+
+      <div class="button-row">
+        <!-- Button 1: LINKS (Platzhalter-URL) -->
+        <button
+          class="btn btn-left"
+          onclick="window.open('https://www.google.com/search?sca_esv=aaf52bfb74f73fe9&sxsrf=ANbL-n70nxQN75ub18wQa_K0Myah5PO9Vw:1781772743484&udm=2&fbs=ADc_l-YGrpJMQtvjQ6h14rj-dfIrbPkd_Upq68wJVnEIgo2Pw7OnYMrjl88UHzU74qVFqdgbJdCH5RF0f9sIXiy93aCJG0yDEZGFmBwhFRq_3kh24YAEpe8FXWx2yQeSI2daCBObT7Sccj3OunyzoHrJdwrrWaHXH8qo-6o6wib56yAbzW4R-48gUusvRge3Xdo4yTpA0UbI98gB--NJFBoZVIxJKeV74Q&q=mittelfinger&sa=X&ved=2ahUKEwishcjbtJCVAxVBSvEDHci1Bz8QtKgLegQIFRAB&biw=1912&bih=948&dpr=1#sv=CAMSVhoyKhBlLTVWek5HTzVCUzRTTWdNMg41VnpOR081QlM0U01nTToOSXJCYnh0eWNzaXNXd00gBCocCgZtb3NhaWMSEGUtNVZ6TkdPNUJTNFNNZ00YADABGAcg3eDWtAJKCBABGAEgASgB', '_blank')"
+        >
+          <span class="btn-icon"></span>
+          <span>Links</span>
+        </button>
+
+        <!-- Button 3: WM (mittig) -->
+        <button
+          class="btn btn-center"
+          onclick="window.open('https://www.google.com/search?q=deutschland+wm+spiele&oq=deutschland+wm&gs_lcrp=EgRlZGdlKhIIABBFGDsYgwEYsQMYgAQY-QcyEggAEEUYOxiDARixAxiABBj5BzIGCAEQRRg5Mg0IAhAAGIMBGLEDGIAEMg0IAxAAGIMBGLEDGIAEMg0IBBAAGIMBGLEDGIAEMg0IBRAAGIMBGLEDGIAEMgoIBhAAGLEDGIAEMg0IBxAAGIMBGLEDGIAEMg0ICBAAGIMBGLEDGIAEMggICRDpBxj8VdIBCDMyNDZqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8', '_blank')"
+        >
+          <span class="btn-icon"></span>
+          <span>WM</span>
+        </button>
+
+        <!-- Button 2: RECHTS -->
+        <button
+          class="btn btn-right"
+          onclick="window.open('https://www.google.com/search?sca_esv=9809b91374a36a02&sxsrf=ANbL-n7xNlVirTKz9gKGZO-k1X16wbePQA:1781768963880&udm=2&fbs=ADc_l-YGrpJMQtvjQ6h14rj-dfIrbPkd_Upq68wJVnEIgo2Pwxu679PACFfTKv4n_1_FsyWcmsJ_9bzoaht0GJmpTAK6EUhXKyXhB5BaMxx7N7PXnjT6vetkPdmJCHpPkOvZ-28oQ58--U1IOS8BFzW_Bar3fApOnlzuOI_bzr8pFbD32ZIfD0Rdg4B4GNAP-tMHdDrDvR42&q=daumen+hoch&sa=X&ved=2ahUKEwiFoqfRppCVAxUfQvEDHUVUENQQtKgLegQIERAB&biw=1912&bih=948&dpr=1#sv=CAMSVhoyKhBlLWYxN05wek1UN1VCdHFNMg5mMTdOcHpNVDdVQnRxTToOVlJ6NWRGY0lHcXZneU0gBCocCgZtb3NhaWMSEGUtZjE3TnB6TVQ3VUJ0cU0YADABGAcgyqFQSggQARgBIAEoAQ', '_blank')"
+        >
+          <span class="btn-icon"></span>
+          <span>Rechts</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      entwickelt von <span>Finn</span>
+    </footer>
+  </div>
+</body>
+</html>
